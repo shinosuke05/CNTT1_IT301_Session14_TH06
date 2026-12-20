@@ -18,8 +18,54 @@ def show_menu():
 
 def main():
     """Vòng lặp menu: đọc lựa chọn 1-6; lỗi dữ liệu in "Lỗi: <thông báo>"."""
-    raise NotImplementedError
+    cart = {"SRM0101": 2, "TONER22": 1}
+    while True:
+        show_menu()
+        choice = input("Chọn chức năng (1-6): ").strip()
+
+        if choice == "1":
+            if not cart:
+                print("Giỏ hàng đang trống.")
+            else:
+                print(", ".join(f"{sku} x{qty}" for sku, qty in cart.items()))
+
+        elif choice == "2":
+            text = input("Sản phẩm: ")
+            try:
+                sku, new_qty = add_item(cart, text)
+                print(f"Giỏ có {sku} x{new_qty}.")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "3":
+            sku_text = input("SKU cần bỏ: ")
+            try:
+                removed_qty = remove_item(cart, sku_text)
+                print(f"Đã bỏ {removed_qty} sản phẩm.")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "4":
+            pasted = input("Dán các dòng (cách nhau dấu ;): ")
+            try:
+                count = merge_lines(cart, pasted)
+                print(f"Đã gộp {count} dòng. Giỏ có {len(cart)} sản phẩm.")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
+
+        elif choice == "5":
+            print("n | list (byte) | set (byte) | dict (byte)")
+            for n, list_bytes, set_bytes, dict_bytes in memory_report(SIZES):
+                print(f"{n} | {list_bytes} | {set_bytes} | {dict_bytes}")
+
+        elif choice == "6":
+            print("Đã lưu giỏ hàng. Tạm biệt!")
+            break
+
+        else:
+            print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 6.")
 
 
 if __name__ == "__main__":
     main()
+    
